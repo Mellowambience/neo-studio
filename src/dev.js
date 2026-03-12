@@ -16,8 +16,9 @@ const mime = {
 };
 
 const server = http.createServer((req, res) => {
-  const urlPath = req.url === "/" ? "/index.html" : req.url;
-  const filePath = path.join(publicDir, urlPath);
+  let urlPath = req.url === "/" ? "/index.html" : req.url;
+  if (urlPath.endsWith("/")) urlPath += "index.html";
+  let filePath = path.join(publicDir, urlPath);
 
   if (!filePath.startsWith(publicDir)) {
     res.writeHead(403);
@@ -26,9 +27,21 @@ const server = http.createServer((req, res) => {
   }
 
   fs.readFile(filePath, (err, data) => {
-    if (err) {
-      res.writeHead(404);
-      res.end("Not found");
+    if (err && !path.extname(filePath)) {
+      filePath = `${filePath}.html`;
+      data = null;
+    }
+    if (!data) {
+      fs.readFile(filePath, (err2, data2) => {
+        if (err2) {
+          res.writeHead(404);
+          res.end("Not found");
+          return;
+        }
+        const ext = path.extname(filePath);
+        res.writeHead(200, { "Content-Type": mime[ext] || "text/plain" });
+        res.end(data2);
+      });
       return;
     }
     const ext = path.extname(filePath);

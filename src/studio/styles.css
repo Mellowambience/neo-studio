@@ -23,6 +23,7 @@ body {
   border: 1px solid #223043;
   padding: 12px 14px;
   min-width: 260px;
+  z-index: 2;
 }
 
 .title {
@@ -41,6 +42,51 @@ body {
 
 .key {
   color: var(--accent);
+}
+
+#editor {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 280px;
+  background: rgba(19, 26, 34, 0.9);
+  border: 1px solid #223043;
+  padding: 12px 14px;
+  display: none;
+  z-index: 2;
+}
+
+#palette {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.tile {
+  height: 28px;
+  border: 1px solid #223043;
+  cursor: pointer;
+}
+
+.tile.active {
+  outline: 2px solid var(--accent);
+}
+
+#export {
+  width: 100%;
+  height: 120px;
+  background: #0b0f14;
+  color: var(--text);
+  border: 1px solid #223043;
+  margin-top: 6px;
+  padding: 6px;
+  font-size: 11px;
+}
+
+#file {
+  margin-top: 6px;
+  width: 100%;
 }
 
 #game {
