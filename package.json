@@ -1,0 +1,10 @@
+{
+  "name": "neo-studio",
+  "private": true,
+  "type": "module",
+  "version": "0.0.1",
+  "description": "Local-first retro RPG studio and play platform",
+  "scripts": {
+    "dev": "node src/dev.js"
+  }
+}

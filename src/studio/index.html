@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Neo Studio - Rhythm Prototype</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="ui">
+      <div class="title">NEO STUDIO :: RHYTHM PROTOTYPE</div>
+      <div class="row">Mode: <span id="mode">Adaptive</span></div>
+      <div class="row">BPM: <span id="bpm">100</span></div>
+      <div class="row">Beat: <span id="beat">0</span></div>
+      <div class="row">On-Beat Window: <span id="window">120ms</span></div>
+      <div class="row">Toggle Rhythm: <span class="key">R</span></div>
+      <div class="row">Tap Tempo: <span class="key">T</span></div>
+      <div class="row">Point & Click: <span class="key">Mouse</span></div>
+      <div class="row">Move: <span class="key">Arrow Keys</span></div>
+    </div>
+    <canvas id="game" width="960" height="540"></canvas>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
