@@ -1,3 +1,5 @@
+import { registerServiceWorker } from "./pwa.js";
+
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
 
@@ -61,6 +63,8 @@ const editor = {
   collision: new Set(),
   spawn: { x: player.x, y: player.y },
 };
+
+const STORAGE_KEY = "neoStudio.map.v1";
 
 const tilePalette = [
   { id: 0, color: "#0e151f" },
@@ -310,15 +314,18 @@ canvas.addEventListener("mousedown", (e) => {
     editor.spawn = { x: tileX, y: tileY };
     player.x = tileX;
     player.y = tileY;
+    exportMap();
     return;
   }
 
   if (e.shiftKey) {
     toggleCollision(tileX, tileY);
+    exportMap();
     return;
   }
 
   paintTile(tileX, tileY, editor.activeTile);
+  exportMap();
 });
 
 canvas.addEventListener("contextmenu", (e) => e.preventDefault());
@@ -376,6 +383,7 @@ function exportMap() {
     spawn: editor.spawn,
   };
   editorUi.export.value = JSON.stringify(data, null, 2);
+  localStorage.setItem(STORAGE_KEY, editorUi.export.value);
 }
 
 function loadMap(data) {
@@ -428,4 +436,11 @@ function hexToRgba(hex, alpha) {
 }
 
 buildPalette();
+const saved = localStorage.getItem(STORAGE_KEY);
+if (saved) {
+  try {
+    loadMap(JSON.parse(saved));
+  } catch {}
+}
+registerServiceWorker();
 requestAnimationFrame(loop);

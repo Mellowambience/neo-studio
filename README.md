@@ -24,6 +24,7 @@ Emotion-to-music layer that adapts soundtrack density and harmony without changi
 ## Beta Additions
 - Full map editor (beta) at `/editor/`
 - Rhythm timing judgments (Perfect/Good/Okay/Miss)
+- PWA offline install + local autosave
 
 ## Third-Party
 See `THIRD_PARTY_NOTICES.md`.

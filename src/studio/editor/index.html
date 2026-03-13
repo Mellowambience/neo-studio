@@ -4,6 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Neo Studio - Map Editor (Beta)</title>
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <meta name="theme-color" content="#0b0f14" />
     <link rel="stylesheet" href="../vendor/tilemap-editor/styles.css" />
     <style>
       body {
@@ -44,5 +46,48 @@
       <span>Map Editor (Beta)</span>
     </div>
     <div id="tileMapEditor"></div>
+    <script type="module">
+      import { registerServiceWorker } from "../pwa.js";
+
+      const STORAGE_KEY = "neoStudio.tilemapEditor.v1";
+      const demoTileset =
+        "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAXVJREFUeNrs2sENgzAMBEFvJv7/1k0Sg0lC7o7D0cTgV8cX4n0RkR0Yk2v1s2t8bQO4i2R2sEoYqgR7v4yUQ0j9w5k8gOZKq2uQw+e0x8d1cT4L0tT+S1pCwQ1S2y8m1h7cS0Bqg7iQp6wM6Cq7nH0C0QzQ3T6Jw8y8k6r6KxQb7b9tJq0bQ7c5QWc2w2k0Y2i4s5G9o1m3h0YwWw6m8mK0Y2r8h0S1B7QfJX0QeG9x1m8C0b2l0M0FZ8m1bJ3QJ1Aq2b4mQ9B6o0m4c4o0c6b3G0m6k7g8g2w7i0g0y4o2m3IYyqgQyV1wGxq3bA1w8p4bI2y1bQ8g2i8g9g2k5i9g2k5g7Qf4v0A3Qq2Kc8i9m0m4b8Yp2uQf0Qkq7pQm3l7c7WQe3b8f3m4y3QyW2iQ2FQAAAP//AwCq6bqQ6G6XWQAAAABJRU5ErkJggg==";
+
+      const loadSaved = () => {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return null;
+        try {
+          return JSON.parse(saved);
+        } catch {
+          return null;
+        }
+      };
+
+      const saveData = (exportData) => {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(exportData));
+      };
+
+      const init = () => {
+        const tileMapData = loadSaved();
+        window.TilemapEditor.init("tileMapEditor", {
+          tileMapData,
+          tileSize: 32,
+          mapWidth: 20,
+          mapHeight: 12,
+          tileSetImages: [{ src: demoTileset, name: "Neo Base Tiles", tileSize: 32 }],
+          applyButtonText: "Save Local",
+          onApply: {
+            onClick: (exportData) => saveData(exportData),
+          },
+          onUpdate: () => {
+            const state = window.TilemapEditor.getState();
+            if (state) saveData(state);
+          },
+        });
+      };
+
+      init();
+      registerServiceWorker();
+    </script>
   </body>
 </html>

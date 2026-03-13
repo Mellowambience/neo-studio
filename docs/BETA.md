@@ -9,5 +9,9 @@
 - Timing judgments (Perfect/Good/Okay/Miss)
 - Point-and-click movement
 
+## PWA Beta
+- Offline installable (manifest + service worker)
+- Local autosave for maps
+
 ## Compliance
 - Third-party MIT notices in `THIRD_PARTY_NOTICES.md`
